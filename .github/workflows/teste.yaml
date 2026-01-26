@@ -3,6 +3,9 @@ name: CI Pipeline
 # Erro: Gatilho muito amplo ou mal configurado
 on: [push]
 
+    permissions:
+      contents: read
+      packages: write
 jobs:
   build:
     runs-on: ubuntu-latest
