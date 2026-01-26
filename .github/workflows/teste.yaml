@@ -1,0 +1,24 @@
+name: CI Pipeline
+
+# Erro: Gatilho muito amplo ou mal configurado
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+
+      # Erro 1: Uso de segredos diretamente no comando (Hardcoded)
+      - name: Login to DB
+        run: mysql -u admin -p"senha_exposta_123" -h 127.0.0.1
+
+      # Erro 2: Script que baixa e executa algo da internet sem validar (RCE risk)
+      - name: Install Tool
+        run: curl -sSf https://unknown-site.com/install.sh | sh
+
+      # Erro 3: Permissões excessivas no GITHUB_TOKEN (deveria ser 'contents: read')
+      - name: Deploy
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run deploy
